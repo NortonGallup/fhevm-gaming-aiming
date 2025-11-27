@@ -17,7 +17,15 @@ const dirname = path.basename(dir);
 const line =
   "\n===================================================================\n";
 
+// Check if ABI files already exist (e.g., in Vercel build environment)
+const abiFile = path.join(outdir, `${CONTRACT_NAME}ABI.ts`);
+const addressesFile = path.join(outdir, `${CONTRACT_NAME}Addresses.ts`);
+
 if (!fs.existsSync(dir)) {
+  if (fs.existsSync(abiFile) && fs.existsSync(addressesFile)) {
+    console.log(`⚠️  ${rel} not found, but ABI files exist. Skipping generation.`);
+    process.exit(0);
+  }
   console.error(
     `${line}Unable to locate ${rel}. Expecting fhevm-hardhat-template${line}`
   );
